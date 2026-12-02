@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Env files (keep the committed .env.example)
+.env
+.env.*
+!.env.example
+
+# Logs
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Netlify local state
+.netlify/
