@@ -1,6 +1,10 @@
 // Claimant (remote) webpack config
 import path from 'node:path'
+import webpack from 'webpack'
 import HtmlWebpackPlugin from 'html-webpack-plugin'
+
+// Module Federation is built into webpack 5 (no extra package)
+const { ModuleFederationPlugin } = webpack.container
 
 // webpack calls this with CLI args; argv.mode comes from --mode
 export default (_env, argv) => {
@@ -15,8 +19,9 @@ export default (_env, argv) => {
       path: path.resolve(import.meta.dirname, 'dist'),
       // contenthash in prod: the name changes only when the content does (safe long-term caching)
       filename: isProd ? '[name].[contenthash].js' : '[name].js',
-      // URL prefix for loading chunks (changes to 'auto' in step 1.4 when this becomes a remote)
-      publicPath: '/',
+      // 'auto': chunks load from wherever remoteEntry.js was loaded (localhost:3001 or a CDN),
+      // not from the host page's origin. '/' would make the Shell look for them on :3000.
+      publicPath: 'auto',
       clean: true, // empty dist before each build
     },
 
@@ -48,7 +53,23 @@ export default (_env, argv) => {
     // Plugins: extra build jobs
     plugins: [
       // Generates dist/index.html with the bundle <script> tags injected
-      new HtmlWebpackPlugin({ template: './public/index.html' }),
+      // excludeChunks: the standalone page doesn't need the container entry (chunk name = MF `name`)
+      new HtmlWebpackPlugin({ template: './public/index.html', excludeChunks: ['claimant'] }),
+
+      // Makes this build a federation container (remote)
+      new ModuleFederationPlugin({
+        // Global name of the container; hosts refer to it as claimant@<url>/remoteEntry.js
+        name: 'claimant',
+        // The small manifest file hosts download first
+        filename: 'remoteEntry.js',
+        // Public API: alias → local file. Nothing else in this app is reachable from outside
+        exposes: {
+          './ClaimStatusBadge': './src/components/ClaimStatusBadge',
+        },
+        // Libraries to negotiate with the host instead of always bundling a private copy
+        // (singleton + versions are configured in step 1.6)
+        shared: ['react', 'react-dom'],
+      }),
     ],
 
     // Source maps: readable stack traces in DevTools
@@ -57,6 +78,8 @@ export default (_env, argv) => {
     // Dev server (only used by `webpack serve`)
     devServer: {
       port: 3001,
+      // The Shell (:3000) fetches files from here; allow cross-origin requests in dev
+      headers: { 'Access-Control-Allow-Origin': '*' },
       historyApiFallback: true, // unknown URLs serve index.html so client-side routes survive refresh
       hot: true,
     },
