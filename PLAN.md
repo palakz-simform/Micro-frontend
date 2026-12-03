@@ -183,7 +183,7 @@ react-microfrontend/
 |---|---|---|
 | Bundler | Webpack 5 + `ModuleFederationPlugin` | Required by the goal. Rspack, and Vite with `@module-federation/vite`, are mentioned as alternatives only |
 | TS compile | `babel-loader` with preset-typescript, plus `tsc --noEmit` for type checks | Fast builds with separate type checks. `ts-loader` is the alternative |
-| Router | React Router v7 (library mode: `BrowserRouter`, `Routes`) | Shell `/claims/*` + remote nested `<Routes>`. Shared as a singleton |
+| Router | React Router v8 (library mode: `BrowserRouter`, `Routes`) | Shell `/claims/*` + remote nested `<Routes>`. Shared as a singleton |
 | State | **Zustand** | A store exists outside React, so a singleton store shared through MF just works, with no `<Provider>` per remote root. Redux Toolkit needs a Provider and a store per tree, and is heavier for a small shared slice. Compared in the Phase 3 notes |
 | HTTP | axios + small hooks per remote | The same interceptor pattern as the Vue app |
 | Styling | Tailwind CSS 4: a shared theme, preflight in the Shell only, a class prefix per remote | Fast, presentable UI. Prefixes and a single preflight keep MFEs from clashing. CSS Modules are the alternative |

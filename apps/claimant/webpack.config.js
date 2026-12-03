@@ -66,7 +66,8 @@ export default (_env, argv) => {
         filename: 'remoteEntry.js',
         // Public API: alias → local file. Nothing else in this app is reachable from outside
         exposes: {
-          './ClaimStatusBadge': './src/components/ClaimStatusBadge',
+          './App': './src/App', // the whole section, mounted by the Shell at /claims/*
+          './ClaimStatusBadge': './src/components/ClaimStatusBadge', // a single component
         },
         // Libraries to negotiate with the host instead of always bundling a private copy.
         // singleton: React keeps internal state (the hooks dispatcher), so two copies on one
@@ -74,6 +75,10 @@ export default (_env, argv) => {
         shared: {
           react: { singleton: true, requiredVersion: pkg.dependencies.react },
           'react-dom': { singleton: true, requiredVersion: pkg.dependencies['react-dom'] },
+          // Router state lives in React context: the remote must read the Shell's context object,
+          // so it needs the same copy of react-router (else: "useNavigate() may be used only in the
+          // context of a <Router>")
+          'react-router': { singleton: true, requiredVersion: pkg.dependencies['react-router'] },
         },
       }),
     ],

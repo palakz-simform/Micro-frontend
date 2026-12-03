@@ -1,21 +1,31 @@
-// Shell root component (layout and routes come in Phase 2)
-import { lazy, Suspense } from 'react'
+// Shell route table: decides WHICH app owns a URL. Each remote decides what to show inside it.
+import { lazy } from 'react'
+import { BrowserRouter, Route, Routes } from 'react-router'
+import { ShellLayout } from './layout/ShellLayout'
+import { Home } from './pages/Home'
+import { NotFound } from './pages/NotFound'
 
-// Federated import: 'claimant/...' is resolved at runtime from the Claimant's remoteEntry.js.
-// lazy() turns the async import into a component that loads on first render.
-const ClaimStatusBadge = lazy(() => import('claimant/ClaimStatusBadge'))
+// Route-level federation: a remote's whole app, downloaded only when its route is first visited
+const ClaimantApp = lazy(() => import('claimant/App'))
+const ApproverApp = lazy(() => import('approver/App'))
+const FinanceApp = lazy(() => import('finance/App'))
 
 export function App() {
   return (
-    <main>
-      <h1>Shell</h1>
-      <p>Host application: it will load the Claimant, Approver and Finance remotes.</p>
-
-      <h2>Component from the Claimant remote</h2>
-      {/* Suspense shows the fallback while remoteEntry.js and the badge chunk download */}
-      <Suspense fallback={<span>Loading badge…</span>}>
-        <ClaimStatusBadge status="APPROVED" /> <ClaimStatusBadge status="REJECTED" />
-      </Suspense>
-    </main>
+    // The ONE router on the page. Remotes render inside it and (step 2.3) add nested <Routes>,
+    // which only works because react-router is a shared singleton.
+    <BrowserRouter>
+      <Routes>
+        {/* Layout route: no path, just wraps its children (header + <Outlet />) */}
+        <Route element={<ShellLayout />}>
+          <Route index element={<Home />} />
+          {/* "/*" = this route and everything below it. The remote matches the rest. */}
+          <Route path="claims/*" element={<ClaimantApp />} />
+          <Route path="approvals/*" element={<ApproverApp />} />
+          <Route path="finance/*" element={<FinanceApp />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }

@@ -64,12 +64,18 @@ export default (_env, argv) => {
         // (hardcoded for now; read from env in step 2.5, loaded at runtime in Phase 5)
         remotes: {
           claimant: 'claimant@http://localhost:3001/remoteEntry.js',
+          approver: 'approver@http://localhost:3002/remoteEntry.js',
+          finance: 'finance@http://localhost:3003/remoteEntry.js',
         },
         // One React for the whole page. singleton: never load a second copy, even on a version
         // mismatch (warns instead). requiredVersion: the range this app was built against.
         shared: {
           react: { singleton: true, requiredVersion: pkg.dependencies.react },
           'react-dom': { singleton: true, requiredVersion: pkg.dependencies['react-dom'] },
+          // Router state lives in React context: the remote must read the Shell's context object,
+          // so it needs the same copy of react-router (else: "useNavigate() may be used only in the
+          // context of a <Router>")
+          'react-router': { singleton: true, requiredVersion: pkg.dependencies['react-router'] },
         },
       }),
     ],

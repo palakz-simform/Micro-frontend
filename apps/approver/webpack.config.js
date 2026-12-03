@@ -74,6 +74,10 @@ export default (_env, argv) => {
         shared: {
           react: { singleton: true, requiredVersion: pkg.dependencies.react },
           'react-dom': { singleton: true, requiredVersion: pkg.dependencies['react-dom'] },
+          // Router state lives in React context: the remote must read the Shell's context object,
+          // so it needs the same copy of react-router (else: "useNavigate() may be used only in the
+          // context of a <Router>")
+          'react-router': { singleton: true, requiredVersion: pkg.dependencies['react-router'] },
         },
       }),
     ],

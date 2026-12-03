@@ -14,7 +14,7 @@ Each step below is a small change with **one conventional commit**. `PLAN.md` ho
 **Rules**
 - Name intermediate values instead of chaining calls.
 - No library beyond PLAN §5 without asking first.
-- Verify versions with `npm view` or the docs (webpack 5, React 19, React Router 7, Zustand 5). Don't trust memory.
+- Verify versions with `npm view` or the docs (webpack 5, React 19, React Router 8, Zustand 5). Don't trust memory.
 - Never modify the backend or the Vue app. Ask before changing Render settings.
 - **Done check per step:** `npm run typecheck --workspaces`, `npm run lint --workspaces`, `npm run build --workspaces`, then the step's Check.
 
@@ -58,7 +58,7 @@ Status: ⬜ todo · 🟡 in progress · ✅ done (`hash`)
 | # | Status | Commit | Contains | Check |
 |---|---|---|---|---|
 | 2.1 | ✅ | `chore: scaffold approver and finance remotes` | `apps/approver` :3002 and `apps/finance` :3003, each exposing `./App` | each runs standalone |
-| 2.2 | ⬜ | `feat: add top-level routing in shell` | React Router 7 (shared singleton), the Shell layout, routes `/claims/*`, `/approvals/*`, `/finance/*`, 404 | links switch sections |
+| 2.2 | ✅ | `feat: add top-level routing in shell` | React Router 8 (shared singleton), the Shell layout, routes `/claims/*`, `/approvals/*`, `/finance/*`, 404 | links switch sections |
 | 2.3 | ⬜ | `feat: add internal routing in remotes` | Each `App` has its own relative `<Routes>`, standalone `BrowserRouter` vs mounted, placeholder pages per PLAN §9 | a deep link like `/claims/new` survives a refresh |
 | 2.4 | ⬜ | `feat: lazy load remotes with error boundaries` | `RemoteBoundary` = `ErrorBoundary` + `Suspense` + a retry button, a typed loading skeleton | stop :3002 and the Shell still works; approvals shows "unavailable, retry" |
 | 2.5 | ⬜ | `chore: env-based remote urls` | Remote URLs read from `.env` (`dotenv` + `DefinePlugin` or a config at build time), root `npm run dev` runs all 4 | changing the port in `.env` alone works |
