@@ -59,7 +59,12 @@ Status: ⬜ todo · 🟡 in progress · ✅ done (`hash`)
 |---|---|---|---|---|
 | 2.1 | ✅ | `chore: scaffold approver and finance remotes` | `apps/approver` :3002 and `apps/finance` :3003, each exposing `./App` | each runs standalone |
 | 2.2 | ✅ | `feat: add top-level routing in shell` | React Router 8 (shared singleton), the Shell layout, routes `/claims/*`, `/approvals/*`, `/finance/*`, 404 | links switch sections |
-| 2.3 | ⬜ | `feat: add internal routing in remotes` | Each `App` has its own relative `<Routes>`, standalone `BrowserRouter` vs mounted, placeholder pages per PLAN §9 | a deep link like `/claims/new` survives a refresh |
+| 2.3a | ✅ | `feat(claimant): add nested routes` | Claimant `App` gets its own `<Routes>` (index + `new`), relative paths, no router of its own | in the Shell, `/claims` and `/claims/new` show different pages |
+| 2.3b | ⬜ | `feat(claimant): standalone router in bootstrap` | `bootstrap.tsx` wraps `App` in `BrowserRouter` + `<Route path="/claims/*">`; `/` redirects to `/claims` | :3001 works on its own, with the same URLs as in the Shell |
+| 2.3c | ⬜ | `feat(claimant): section nav with layout route` | A layout with `NavLink`s; layout route `path="/"` so links resolve from the section root | the nav links are correct on every Claimant URL |
+| 2.3d | ⬜ | `feat(claimant): claim detail and edit routes` | `:id` and `:id/edit` with `useParams`; `..` (up one route) vs `relative="path"` (up one URL segment); the section's own 404 | the back links land on the right page |
+| 2.3e | ⬜ | `fix: absolute script paths for standalone deep links` | HtmlWebpackPlugin `publicPath: '/'` in the remotes | refreshing :3001/claims/42 still loads the app |
+| 2.3f | ⬜ | `feat: add nested routes in approver and finance` | The same pattern, with the routes from PLAN §9 | the Approver and Finance pages work in the Shell and standalone |
 | 2.4 | ⬜ | `feat: lazy load remotes with error boundaries` | `RemoteBoundary` = `ErrorBoundary` + `Suspense` + a retry button, a typed loading skeleton | stop :3002 and the Shell still works; approvals shows "unavailable, retry" |
 | 2.5 | ⬜ | `chore: env-based remote urls` | Remote URLs read from `.env` (`dotenv` + `DefinePlugin` or a config at build time), root `npm run dev` runs all 4 | changing the port in `.env` alone works |
 | 2.6 | ⬜ | `docs: phase 2 learning notes` | | |
