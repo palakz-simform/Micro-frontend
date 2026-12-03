@@ -2,6 +2,8 @@
 import path from 'node:path'
 import webpack from 'webpack'
 import HtmlWebpackPlugin from 'html-webpack-plugin'
+// Read version ranges from package.json so the MF config never drifts from what npm installed
+import pkg from './package.json' with { type: 'json' }
 
 // Module Federation is built into webpack 5 (no extra package)
 const { ModuleFederationPlugin } = webpack.container
@@ -63,8 +65,12 @@ export default (_env, argv) => {
         remotes: {
           claimant: 'claimant@http://localhost:3001/remoteEntry.js',
         },
-        // Same list as the remote, so both sides can agree on one copy (rules in step 1.6)
-        shared: ['react', 'react-dom'],
+        // One React for the whole page. singleton: never load a second copy, even on a version
+        // mismatch (warns instead). requiredVersion: the range this app was built against.
+        shared: {
+          react: { singleton: true, requiredVersion: pkg.dependencies.react },
+          'react-dom': { singleton: true, requiredVersion: pkg.dependencies['react-dom'] },
+        },
       }),
     ],
 

@@ -2,6 +2,8 @@
 import path from 'node:path'
 import webpack from 'webpack'
 import HtmlWebpackPlugin from 'html-webpack-plugin'
+// Read version ranges from package.json so the MF config never drifts from what npm installed
+import pkg from './package.json' with { type: 'json' }
 
 // Module Federation is built into webpack 5 (no extra package)
 const { ModuleFederationPlugin } = webpack.container
@@ -66,9 +68,13 @@ export default (_env, argv) => {
         exposes: {
           './ClaimStatusBadge': './src/components/ClaimStatusBadge',
         },
-        // Libraries to negotiate with the host instead of always bundling a private copy
-        // (singleton + versions are configured in step 1.6)
-        shared: ['react', 'react-dom'],
+        // Libraries to negotiate with the host instead of always bundling a private copy.
+        // singleton: React keeps internal state (the hooks dispatcher), so two copies on one
+        // page break hooks ("Invalid hook call"). Whoever loads first provides it; the rest reuse it.
+        shared: {
+          react: { singleton: true, requiredVersion: pkg.dependencies.react },
+          'react-dom': { singleton: true, requiredVersion: pkg.dependencies['react-dom'] },
+        },
       }),
     ],
 
