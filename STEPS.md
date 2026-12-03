@@ -38,7 +38,7 @@ Status: ⬜ todo · 🟡 in progress · ✅ done (`hash`)
 | 1.4 | ✅ | `feat: expose claimant components via module federation` | `ModuleFederationPlugin` in claimant: `name`, `filename: remoteEntry.js`, `exposes: { './ClaimStatusBadge' }`, shared react/react-dom | open `localhost:3001/remoteEntry.js` and read it together |
 | 1.5 | ✅ | `feat: consume claimant remote in shell` | Shell `remotes: { claimant: 'claimant@http://localhost:3001/remoteEntry.js' }`, `React.lazy` + `Suspense`, a `.d.ts` for `claimant/*` | the badge renders inside the Shell; the Network tab shows remoteEntry + chunk |
 | 1.6 | ✅ | `feat: share react as singleton` | `singleton`, `requiredVersion`; the eager-consumption error reproduced, then fixed | React loads **once** (Network tab); the hooks work |
-| 1.7 | ⬜ | `docs: phase 1 learning notes` | `docs/learning/phase-1.md` and the README run section | you can explain remoteEntry without notes |
+| 1.7 | ✅ | `docs: phase 1 learning notes` | `docs/learning/phase-1.md` and the README run section | you can explain remoteEntry without notes |
 
 **Mistakes to see on purpose:**
 - Removing `bootstrap.tsx` gives "Shared module is not available for eager consumption".
