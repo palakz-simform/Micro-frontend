@@ -36,7 +36,7 @@ Status: ⬜ todo · 🟡 in progress · ✅ done (`hash`)
 | 1.2 | ✅ | `chore: scaffold shell app with webpack and react` | `apps/shell`: webpack 5 config written by hand (babel, html-webpack-plugin, dev server :3000), React 19, `index.tsx` → `bootstrap.tsx` | the page shows "Shell" |
 | 1.3 | ✅ | `chore: scaffold claimant app` | `apps/claimant` on :3001, same setup, runs standalone | the page shows "Claimant" |
 | 1.4 | ✅ | `feat: expose claimant components via module federation` | `ModuleFederationPlugin` in claimant: `name`, `filename: remoteEntry.js`, `exposes: { './ClaimStatusBadge' }`, shared react/react-dom | open `localhost:3001/remoteEntry.js` and read it together |
-| 1.5 | ⬜ | `feat: consume claimant remote in shell` | Shell `remotes: { claimant: 'claimant@http://localhost:3001/remoteEntry.js' }`, `React.lazy` + `Suspense`, a `.d.ts` for `claimant/*` | the badge renders inside the Shell; the Network tab shows remoteEntry + chunk |
+| 1.5 | ✅ | `feat: consume claimant remote in shell` | Shell `remotes: { claimant: 'claimant@http://localhost:3001/remoteEntry.js' }`, `React.lazy` + `Suspense`, a `.d.ts` for `claimant/*` | the badge renders inside the Shell; the Network tab shows remoteEntry + chunk |
 | 1.6 | ⬜ | `feat: share react as singleton` | `singleton`, `requiredVersion`; the eager-consumption error reproduced, then fixed | React loads **once** (Network tab); the hooks work |
 | 1.7 | ⬜ | `docs: phase 1 learning notes` | `docs/learning/phase-1.md` and the README run section | you can explain remoteEntry without notes |
 
