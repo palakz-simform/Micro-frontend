@@ -57,7 +57,7 @@ Status: ⬜ todo · 🟡 in progress · ✅ done (`hash`)
 
 | # | Status | Commit | Contains | Check |
 |---|---|---|---|---|
-| 2.1 | ⬜ | `chore: scaffold approver and finance remotes` | `apps/approver` :3002 and `apps/finance` :3003, each exposing `./App` | each runs standalone |
+| 2.1 | ✅ | `chore: scaffold approver and finance remotes` | `apps/approver` :3002 and `apps/finance` :3003, each exposing `./App` | each runs standalone |
 | 2.2 | ⬜ | `feat: add top-level routing in shell` | React Router 7 (shared singleton), the Shell layout, routes `/claims/*`, `/approvals/*`, `/finance/*`, 404 | links switch sections |
 | 2.3 | ⬜ | `feat: add internal routing in remotes` | Each `App` has its own relative `<Routes>`, standalone `BrowserRouter` vs mounted, placeholder pages per PLAN §9 | a deep link like `/claims/new` survives a refresh |
 | 2.4 | ⬜ | `feat: lazy load remotes with error boundaries` | `RemoteBoundary` = `ErrorBoundary` + `Suspense` + a retry button, a typed loading skeleton | stop :3002 and the Shell still works; approvals shows "unavailable, retry" |

@@ -8,6 +8,8 @@ Federation. Architecture: [PLAN.md](PLAN.md). Build steps: [STEPS.md](STEPS.md).
 |---|---|---|
 | `apps/shell` | Host: layout, routing, auth | 3000 |
 | `apps/claimant` | Remote: claims, line items, receipts | 3001 |
+| `apps/approver` | Remote: approval queue, approve and reject | 3002 |
+| `apps/finance` | Remote (read-only): dashboard, approved claims, CSV export | 3003 |
 
 ## Requirements
 
